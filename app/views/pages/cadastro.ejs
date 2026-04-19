@@ -11,27 +11,51 @@
 
     <h1><%= tituloPagina %></h1>
 
+     <%
+    let erroValidacao = { tarefa: "", prazo: "", situacao: "" };
+    let msgErro       = { tarefa: "", prazo: "", situacao: "" };
+
+    if (erros) {
+        erros.errors.forEach(function(erro) {
+            if (erro.path == "tarefa") {
+                erroValidacao.tarefa = "erro";
+                msgErro.tarefa = erro.msg;
+            }
+            if (erro.path == "prazo") {
+                erroValidacao.prazo = "erro";
+                msgErro.prazo = erro.msg;
+            }
+            if (erro.path == "situacao") {
+                erroValidacao.situacao = "erro";
+                msgErro.situacao = erro.msg;
+            }
+        });
+    }
+    %>
     <form action="/cadastro" method="post">
         <input type="hidden" name="id" id="id" value="<%= tarefa.id_tarefa %>">
-        <label for="tarefa">Tarefa:</label><br>
-        <textarea name="tarefa" id="tarefa"><%= tarefa.nome_tarefa %></textarea> <br>
+         <label for="tarefa">Tarefa:</label><br>
+        <textarea name="tarefa" id="tarefa" class="<%= erroValidacao.tarefa %>"><%= tarefa.nome_tarefa %></textarea>
+        <span><%= msgErro.tarefa %></span><br>
 
         <label for="prazo">Prazo:</label><br>
         <input type="date" name="prazo" id="prazo" 
-        value="<%= moment(tarefa.prazo_tarefa).format("YYYY-MM-DD") %>"><br>
+        value="<%= moment(tarefa.prazo_tarefa).format("YYYY-MM-DD") %>" class="<%= erroValidacao.prazo %>"><br>
+        <span><%= msgErro.prazo %></span> <br>
 
         <label for="situacao">Situação:</label><br>
         <% 
             let selecionado = ["","","","",""];
             selecionado[tarefa.situacao_tarefa] = "selected";
         %>
-        <select name="situacao" id="situacao">
+        <select name="situacao" id="situacao" class="<%= erroValidacao.situacao %>">
             <option <%= selecionado[0] %> value="0">Cancelada</option>
             <option <%= selecionado[1] %> value="1">Pendente</option>
             <option <%= selecionado[2] %> value="2">Iniciada</option>
             <option <%= selecionado[3] %> value="3">Finalizada</option>
             <option <%= selecionado[4] %> value="4">Em Atraso</option>
-        </select> <br>
+        </select>
+        <span><%= msgErro.situacao %></span> <br>
         <button type="submit">Salvar</button>
 
     </form>

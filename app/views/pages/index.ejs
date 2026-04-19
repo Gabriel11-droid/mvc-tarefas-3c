@@ -39,6 +39,7 @@
             <td><%= situacao[item.situacao_tarefa] %></td>       
             <td><a href="/alterar?id=<%= item.id_tarefa %>">Editar</a></td>       
             <!-- adicionar a opção de excluir a tarefa ( exclusão lógica) -->
+             <td><a href="/excluir?id=<%= item.id_tarefa %>">Excluir</a></td>
         </tr>
     <% 
         });

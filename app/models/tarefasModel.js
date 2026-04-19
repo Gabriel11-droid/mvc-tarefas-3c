@@ -65,10 +65,31 @@ const tarefasModel = {
         } catch (erro) {
             return erro;
         }
-    }
+    },
 
     // deleteLogico :
+
+    deleteLogico: async (id) => {
+        try {
+            const [resultUpdate] = await pool.query(
+                "update tarefas set `status_tarefa` = 0 where id_tarefa = ?",
+                [id]);
+            return resultUpdate;
+        } catch (erro) {
+            return erro;
+        }
+    },
     // deleteFisico :
+    deleteFisico: async (id) => {
+        try {
+            const [resultDelete] = await pool.query(
+                "delete from tarefas where id_tarefa = ?",
+                [id]);
+            return resultDelete;
+        } catch (erro) {
+            return erro;
+        }
+    }
 
 }
 
